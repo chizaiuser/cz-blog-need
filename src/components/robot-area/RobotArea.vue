@@ -409,4 +409,9 @@ onMounted(() => {
     width: 250px;
     height: 300px;
 }
+@media (max-width: 768px) {
+    .robot-content {
+        display: none;
+    }
+}
 </style>

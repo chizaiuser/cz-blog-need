@@ -1,7 +1,17 @@
 <script setup lang="ts">
+import { useRouter } from 'vue-router';
 import tarcsImg from '../../assets/images/tarcs.png';
 import CodeBg from '../../components/code-bg/CodeBg.vue';
 import RobotArea from '@/components/robot-area/RobotArea.vue';
+const router = useRouter();
+
+const handleClick = (type: string) => {
+    if (type === 'home') {
+        router.push({
+            path: '/home',
+        })
+    }
+}
 </script>
 
 <template>
@@ -10,7 +20,8 @@ import RobotArea from '@/components/robot-area/RobotArea.vue';
 
         <RobotArea />
         <div class="tariffCards">
-            <div class="economy">
+            <div class="economy" @click="handleClick('home')">
+
                 <img :src="tarcsImg" alt="Economy" height="74">
                 <h3>驰仔博客之活动分享</h3>
                 <span>喜欢露营，狼人杀，游戏，运动，分享</span>
@@ -162,4 +173,5 @@ a {
     font-size: 14px;
     font-weight: 700;
 }
+
 </style>
